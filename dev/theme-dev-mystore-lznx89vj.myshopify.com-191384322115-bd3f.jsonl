@@ -1,0 +1,23 @@
+{"timestamp":"2026-12-22T09:00:53Z","message":"╭─ info ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T09:00:53Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:53Z","message":"│  The files listed below differ between the local and remote versions. What would you like to do?                                   │"}
+{"timestamp":"2026-12-22T09:00:53Z","message":"│    • sections/header-group.json                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:53Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:53Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T09:00:55Z","message":"Performing file synchronization. This may take a while..."}
+{"timestamp":"2026-12-22T09:00:55Z","message":"Performing file synchronization. This may take a while..."}
+{"timestamp":"2026-12-22T09:00:56Z","message":"╭─ success ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│  Preview your theme (t)                                                                                                            │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│    • [1]                                                                                                                           │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│  Next steps                                                                                                                        │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│    • Share your theme preview (p) [2] https://mystore-lznx89vj.myshopify.com/?preview_theme_id=191384322115                        │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│    • Customize your theme at the theme editor (e) [3]                                                                              │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│    • Preview your gift cards (g) [4]                                                                                               │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"[1] http://127.0.0.1:9292"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"[2] https://mystore-lznx89vj.myshopify.com/?preview_theme_id=191384322115"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"[3] https://mystore-lznx89vj.myshopify.com/admin/themes/191384322115/editor?hr=9292"}
+{"timestamp":"2026-12-22T09:00:56Z","message":"[4] http://127.0.0.1:9292/gift_cards/[store_id]/preview"}

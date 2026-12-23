@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+
+
+  "accessibility": {
+    "close": "Schließen",
+    "skip_to_text": "Zum Inhalt springen",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "actions": {
+    "add_to_cart": "In den Warenkorb",
+    "checkout": "Zur Kasse",
+    "continue_shopping": "Weiter einkaufen",
+    "view_cart": "Warenkorb anzeigen"
+  },
+  "announcement_bar": {
+    "previous": "Vorherige Ankündigung",
+    "next": "Nächste Ankündigung",
+    "trade_program": "Handelsprogramm",
+    "close": "Schließen",
+    "title": "Land auswählen",
+    "description": "Bitte wählen Sie unten Ihren Standort aus, damit wir die richtigen Preise, Informationen und Lieferzeiten für Ihr Lieferziel anzeigen können.",
+    "change_country": "Versandland ändern",
+    "language": "Sprache",
+    "go": "WEITER",
+    "countries": {
+      "us": "Vereinigte Staaten ($USD)",
+      "au": "Australien ($AUD)",
+      "ca": "Kanada ($CAD)",
+      "de": "Deutschland & Österreich (€EUR)",
+      "eu": "Europa (€EUR)",
+      "fr": "Frankreich (€EUR)",
+      "gb": "Vereinigtes Königreich (£GBP)"
+    },
+    "short": {
+      "us": "USA",
+      "au": "Australien",
+      "ca": "Kanada",
+      "de": "Deutschland",
+      "eu": "Europa",
+      "fr": "Frankreich",
+      "gb": "UK"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Warenkorb",
+      "empty": "Ihr Warenkorb ist leer.",
+      "checkout": "Zur Kasse",
+      "subtotal": "Zwischensumme"
+    }
+  },
+  "customer": {
+    "login_page": {
+      "sign_in": "Anmelden",
+      "create_account": "Konto erstellen",
+      "email": "E-Mail",
+      "password": "Passwort"
+    }
+  },
+  "general": {
+    "search": {
+      "placeholder": "Suchen",
+      "no_results": "Keine Ergebnisse gefunden."
+    },
+    "password_page": {
+      "login_form_password_label": "Passwort"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "sold_out": "Ausverkauft",
+      "unavailable": "Nicht verfügbar",
+      "quantity": "Menge",
+      "regular_price": "Regulärer Preis",
+      "sale_price": "Angebotspreis"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menü"
+    },
+    "footer": {
+      "newsletter": "Newsletter",
+      "location": "Standort"
+    }
+  },
+  "footer": {
+  "location": "Standort",
+  "email_address": "E-Mail-Adresse",
+  "shop": "Shop",
+  "information": "Informationen",
+  "support": "Support",
+  "company": "Unternehmen"
+}
+}

@@ -1,0 +1,531 @@
+{% comment %}
+  Ruggable-style Footer
+  - Desktop: 4-column link lists + newsletter + social + legal + location
+  - Mobile: accordion menus + same bottom content
+{% endcomment %}
+
+{% liquid
+  assign f_location = 'footer.location' | t
+  if f_location contains 'Translation missing'
+    assign f_location = 'Location'
+  endif
+
+  assign f_email_label = 'footer.email_address' | t
+  if f_email_label contains 'Translation missing'
+    assign f_email_label = 'Email Address'
+  endif
+
+  assign f_short_gb = 'announcement_bar.short.gb' | t
+  if f_short_gb contains 'Translation missing'
+    assign f_short_gb = 'UK'
+  endif
+%}
+
+<footer class="site-footer" data-footer>
+  <div class="footer__inner">
+
+    <!-- ===== LINK COLUMNS / ACCORDION ===== -->
+    <div class="footer__menus">
+      {% for block in section.blocks %}
+        {% if block.type == 'menu' %}
+          {% assign menu = linklists[block.settings.menu] %}
+
+          {% comment %} Heading translation: 'SHOP' -> footer.shop, 'INFORMATION' -> footer.information, etc. {% endcomment %}
+          {% assign title_key = 'footer.' | append: block.settings.title | downcase | replace: ' ', '_' %}
+          {% assign t_title = title_key | t %}
+          {% if t_title contains 'Translation missing' %}
+            {% assign t_title = block.settings.title %}
+          {% endif %}
+
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            <!-- Mobile accordion -->
+            <details class="footer__accordion">
+              <summary class="footer__heading">
+                <span>{{ t_title }}</span>
+                <span class="footer__icon" aria-hidden="true"></span>
+              </summary>
+              <ul class="footer__list">
+                {% if menu != blank %}
+                  {% for link in menu.links %}
+                    <li><a href="{{ link.url }}" title="{{ link.title }}">{{ link.title }}</a></li>
+                  {% endfor %}
+                {% endif %}
+              </ul>
+            </details>
+
+            <!-- Desktop static -->
+            <div class="footer__desktop">
+              <h3 class="footer__heading">{{ t_title }}</h3>
+              <ul class="footer__list">
+                {% if menu != blank %}
+                  {% for link in menu.links %}
+                    <li><a href="{{ link.url }}" title="{{ link.title }}">{{ link.title }}</a></li>
+                  {% endfor %}
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <div class="footer__newsletter">
+      <h3 class="footer__newsletter-title">{{ section.settings.newsletter_heading }}</h3>
+      <p class="footer__newsletter-text">{{ section.settings.newsletter_text }}</p>
+
+      {% form 'customer', class: 'footer__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="footer__form-row">
+          <input
+            type="email"
+            name="contact[email]"
+            class="footer__input"
+            placeholder="{{ section.settings.email_placeholder }}"
+            required
+            aria-label="{{ f_email_label }}"
+          >
+          <button type="submit" class="footer__submit">
+            {{ section.settings.button_label }}
+          </button>
+        </div>
+      {% endform %}
+
+      <div class="footer__legal-note">
+        {{ section.settings.newsletter_legal }}
+      </div>
+    </div>
+
+    <!-- ===== SOCIALIZE ===== -->
+    <div class="footer__social">
+      <h3 class="footer__social-title">{{ section.settings.social_heading }}</h3>
+      <div class="footer__social-icons">
+        {% if section.settings.facebook != blank %}
+          <a href="{{ section.settings.facebook }}" class="footer__social-link" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.instagram != blank %}
+          <a href="{{ section.settings.instagram }}" class="footer__social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.pinterest != blank %}
+          <a href="{{ section.settings.pinterest }}" class="footer__social-link" aria-label="Pinterest" title="Pinterest" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.177-4.068-2.845 0-4.515 2.135-4.515 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.youtube != blank %}
+          <a href="{{ section.settings.youtube }}" class="footer__social-link" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.tiktok != blank %}
+          <a href="{{ section.settings.tiktok }}" class="footer__social-link" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ===== BOTTOM BAR ===== -->
+    <div class="footer__bottom">
+      <div class="footer__bottom-left">
+        <p class="footer__copyright">{{ section.settings.copyright }}</p>
+        <div class="footer__legal-links">
+          {% if section.settings.legal_menu != blank %}
+            {% assign legal = linklists[section.settings.legal_menu] %}
+            {% for link in legal.links %}
+              <a href="{{ link.url }}" title="{{ link.title }}">{{ link.title }}</a>
+              {% unless forloop.last %}<span class="footer__sep">|</span>{% endunless %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Location / Country (same popup and same sync as the announcement bar and header) -->
+      <div class="footer__location">
+        <span class="footer__location-label">{{ f_location }}</span>
+        <button class="footer__country" type="button" data-ab-country-btn aria-haspopup="dialog">
+          <img class="footer__flag" data-ab-flag src="https://flagcdn.com/w40/gb.png" alt="" width="18" height="12">
+          <span data-ab-short>{{ f_short_gb }}</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #fff;
+    color: #1a1817;
+    font-family: 'manrope', 'manrope Fallback', sans-serif;
+    padding: 48px 24px 32px;
+    border-top: 1px solid #e6e6e6;
+  }
+  .site-footer * {
+    box-sizing: border-box;
+  }
+  .footer__inner {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  /* ===== MENUS ===== */
+  .footer__menus {
+    display: grid;
+    gap: 0;
+  }
+  .footer__col {
+    border-bottom: 1px solid #1a1817;
+  }
+  .footer__heading {
+    font-family: 'manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #1a1817;
+    margin: 0;
+  }
+
+  /* Mobile accordion */
+  .footer__accordion {
+    display: block;
+  }
+  .footer__accordion > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .footer__accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  .footer__icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .footer__icon::before,
+  .footer__icon::after {
+    content: '';
+    position: absolute;
+    background: #1a1817;
+    transition: transform 0.2s ease;
+  }
+  .footer__icon::before {
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 1.5px;
+  }
+  .footer__icon::after {
+    top: 0;
+    left: 6px;
+    width: 1.5px;
+    height: 14px;
+  }
+  .footer__accordion[open] .footer__icon::after {
+    transform: scaleY(0);
+  }
+  .footer__accordion .footer__list {
+    padding: 0 0 18px;
+  }
+  .footer__desktop {
+    display: none;
+  }
+
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer__list li {
+    margin: 0 0 10px;
+  }
+  .footer__list a {
+    font-size: 14px;
+    color: #1a1817;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .footer__list a:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== NEWSLETTER ===== */
+  .footer__newsletter {
+    padding: 36px 0 28px;
+  }
+  .footer__newsletter-title {
+    font-family: 'manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    color: #1a1817;
+  }
+  .footer__newsletter-text {
+    font-size: 14px;
+    color: #1a1817;
+    margin: 0 0 16px;
+  }
+  .footer__form-row {
+    display: flex;
+    max-width: 420px;
+    border: 1px solid #d6d6dc;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .footer__input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a1817;
+    min-width: 0;
+    background: transparent;
+  }
+  .footer__input::placeholder {
+    color: #9ca3af;
+  }
+  .footer__submit {
+    background: #5c6b5a;
+    color: #fff;
+    border: 0;
+    padding: 12px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+  .footer__submit:hover {
+    background: #4a5748;
+  }
+  .footer__legal-note {
+    font-size: 12px;
+    color: #555;
+    margin: 12px 0 0;
+    line-height: 1.5;
+    max-width: 520px;
+  }
+  .footer__legal-note a {
+    color: #1a1817;
+    text-decoration: underline;
+  }
+
+  /* ===== SOCIAL ===== */
+  .footer__social {
+    padding: 8px 0 28px;
+  }
+  .footer__social-title {
+    font-family: 'manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+    color: #1a1817;
+  }
+  .footer__social-icons {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .footer__social-link {
+    color: #5c6b5a;
+    display: inline-flex;
+    transition: color 0.15s, opacity 0.15s;
+  }
+  .footer__social-link:hover {
+    color: #1a1817;
+  }
+
+  /* ===== BOTTOM ===== */
+  .footer__bottom {
+    padding-top: 24px;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer__copyright {
+    font-size: 13px;
+    color: #555;
+    margin: 0 0 10px;
+  }
+  .footer__legal-links {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+  }
+  .footer__legal-links a {
+    color: #555;
+    text-decoration: none;
+  }
+  .footer__legal-links a:hover {
+    text-decoration: underline;
+    color: #1a1817;
+  }
+  .footer__sep {
+    margin: 0 4px;
+    color: #999;
+  }
+
+  /* Location / Country button */
+  .footer__location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #1a1817;
+  }
+  .footer__location-label {
+    margin-right: 2px;
+  }
+  .footer__country {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    color: #1a1817;
+  }
+  .footer__country:hover,
+  .footer__country:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
+  }
+  .footer__flag {
+    display: block;
+    width: 18px;
+    height: 12px;
+    object-fit: cover;
+    border-radius: 1px;
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 990px) {
+    .site-footer {
+      padding: 56px 48px 40px;
+    }
+    .footer__menus {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer__col {
+      border-bottom: 0;
+    }
+    .footer__accordion {
+      display: none;
+    }
+    .footer__desktop {
+      display: block;
+    }
+    .footer__desktop .footer__heading {
+      margin-bottom: 18px;
+    }
+    .footer__list li {
+      margin-bottom: 12px;
+    }
+    .footer__newsletter {
+      padding: 0 0 32px;
+    }
+    .footer__social {
+      padding: 0 0 32px;
+    }
+    .footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 28px;
+    }
+    .footer__legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  // Re-sync this footer's flag and label with the shared country state.
+  // window.abSync is defined by the announcement bar script.
+  function sync() {
+    if (window.abSync) window.abSync();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sync);
+  } else {
+    sync();
+  }
+  window.addEventListener('load', sync);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "RECEIVE 10% OFF YOUR FIRST ORDER" },
+    { "type": "text", "id": "newsletter_text", "label": "Subtext", "default": "Join our list for exclusive updates." },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Email Address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "SIGN UP" },
+    { "type": "richtext", "id": "newsletter_legal", "label": "Legal note", "default": "<p>By signing up, I agree to Ruggable's <a href=\"/policies/privacy-policy\">Privacy Policy</a> and <a href=\"/policies/terms-of-service\">Terms of Service</a> and to receive promotional emails.</p>" },
+    { "type": "header", "content": "Social" },
+    { "type": "text", "id": "social_heading", "label": "Social heading", "default": "SOCIALIZE" },
+    { "type": "url", "id": "facebook", "label": "Facebook URL" },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "pinterest", "label": "Pinterest URL" },
+    { "type": "url", "id": "youtube", "label": "YouTube URL" },
+    { "type": "url", "id": "tiktok", "label": "TikTok URL" },
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "© 2026 Ruggable. All rights reserved." },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "SHOP" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "menu", "settings": { "title": "SHOP" } },
+        { "type": "menu", "settings": { "title": "INFORMATION" } },
+        { "type": "menu", "settings": { "title": "SUPPORT" } },
+        { "type": "menu", "settings": { "title": "COMPANY" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

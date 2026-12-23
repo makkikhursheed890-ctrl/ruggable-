@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+
+{
+
+
+"header": {
+  "open_menu": "Open menu",
+  "close_menu": "Close menu",
+  "open_search": "Open search",
+  "close_search": "Close search",
+  "clear_search": "Clear search",
+  "search": "Search",
+  "account": "Account",
+  "wishlist": "Wishlist",
+  "cart": "Cart",
+  "trending": "Trending",
+  "product_suggestions": "Product Suggestions",
+  "view_all": "View all results",
+  "view_all_for": "View all results for",
+  "no_products": "No products found.",
+  "sign_in": "Sign Up / Log In"
+}
+}

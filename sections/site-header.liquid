@@ -1,0 +1,1304 @@
+{% comment %} Header: logo, search (mobile toggle with icon swap), compact mega menu with per-menu images, mobile drawer {% endcomment %}
+{% assign main = linklists[section.settings.menu] %}
+{% assign trending = linklists[section.settings.trending_menu] %}
+
+<header class="site-header" data-site-header>
+  <!-- ===== TOP ROW ===== -->
+  <div class="site-header__top">
+    <!-- Left: mobile hamburger + mobile search toggle -->
+    <div class="site-header__left">
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 7h18M3 12h18M3 17h18"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn search-toggle" aria-label="Open search" aria-expanded="false" data-search-toggle>
+        <svg class="icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <a href="/" class="site-header__logo">
+      <svg
+        width="126"
+        height="29"
+        viewBox="0 0 786 180"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="max-h-[25px] w-auto lg:max-h-[29px]"
+        role="img"
+        aria-label="ruggable logo"
+      >
+        <path d="M29.4615 111.654C29.4615 124.311 32.6685 126.578 41.9123 131.499V133.01H0.579102V131.499C9.44566 126.587 12.4641 124.32 12.4641 111.654V22.068C12.4641 9.4109 9.44566 7.14396 0.579102 2.23224V0.720947H60.2208C87.5883 0.720947 109.67 9.97764 109.67 35.6867C109.67 59.1231 90.0502 68.5725 70.6004 68.7614V69.5171C87.3902 71.5951 95.5154 79.7183 100.045 93.5202L105.516 109.389C109.855 122.802 115.891 126.967 127.022 131.503V133.014H96.8416C93.2572 125.269 92.1253 121.868 88.541 112.602L82.5042 94.6556C77.4106 79.9204 72.3171 72.7304 54.1935 72.7304H29.469L29.4615 111.654ZM57.3949 65.1589C75.3166 65.1589 90.801 58.358 90.801 35.8643C90.801 16.0285 77.2182 8.08096 57.3949 8.08096H29.4615V65.1589H57.3949Z" fill="black"></path><path d="M148.94 97.8212C148.94 110.889 154.247 123.211 169.221 123.211C184.194 123.211 195.957 110.522 195.957 88.1565V58.4087C195.957 47.8028 190.46 44.2043 182.879 39.4695V38.3332H213.035V111.842C213.035 124.721 215.688 126.425 224.028 131.737V133.063H195.967V109.188C190.659 125.864 178.908 134.959 162.403 134.959C142.88 134.959 132.061 122.08 132.061 101.42V58.4087C132.061 47.8028 126.375 44.2043 118.983 39.4695V38.3332H148.946L148.94 97.8212Z" fill="black"></path><path d="M245.265 86.7653C245.265 61.2635 257.19 45.9624 275.173 45.9624C288.423 45.9624 303.945 55.4075 303.945 76.3757V89.221C303.945 107.733 292.398 124.168 274.794 124.168C256.244 124.168 245.265 109.434 245.265 86.7653ZM226.714 86.7653C226.714 117.367 244.886 134.746 268.926 134.746C286.909 134.746 299.402 123.223 303.945 109.434L304.134 132.48C304.134 157.037 295.805 171.205 276.308 171.205C262.301 171.205 248.104 161.004 245.265 142.114L226.904 147.025C232.582 172.149 253.215 179.705 271.955 179.705C302.43 179.705 320.791 163.082 320.981 132.48V79.7759C320.981 62.5858 320.981 47.8514 323.631 36.5173H321.17C314.356 40.2953 308.488 47.2847 306.216 55.7853C301.673 45.7735 288.801 36.5173 271.387 36.5173C247.158 36.5173 226.714 56.1631 226.714 86.7653Z" fill="black"></path><path d="M352.644 86.7653C352.644 61.2635 364.569 45.9624 382.552 45.9624C395.802 45.9624 411.324 55.4075 411.324 76.3757V89.221C411.324 107.733 399.777 124.168 382.173 124.168C363.623 124.168 352.644 109.434 352.644 86.7653ZM334.093 86.7653C334.093 117.367 352.265 134.746 376.305 134.746C394.288 134.746 406.781 123.223 411.324 109.434L411.513 132.48C411.513 157.037 403.184 171.205 383.687 171.205C369.68 171.205 355.483 161.004 352.644 142.114L334.283 147.025C339.961 172.149 360.594 179.705 379.334 179.705C409.809 179.705 428.17 163.082 428.36 132.48V79.7759C428.36 62.5858 428.36 47.8514 431.01 36.5173H428.549C421.735 40.2953 415.867 47.2847 413.595 55.7853C409.052 45.7735 396.18 36.5173 378.766 36.5173C354.537 36.5173 334.093 56.1631 334.093 86.7653Z" fill="black"></path><path d="M536.638 36.3872H539.108C536.448 47.7553 536.448 62.5472 536.448 79.7965V111.832C536.448 124.716 539.108 126.421 547.469 131.736V133.062H519.529L519.339 109.556C514.778 123.388 502.237 134.959 484.168 134.959C460.025 134.959 441.775 117.518 441.775 86.8107C441.775 56.1034 462.297 36.3872 486.64 36.3872C504.122 36.3872 517.056 45.6712 521.621 55.7225C523.901 47.1926 529.795 40.1785 536.638 36.3872ZM519.346 76.3842C519.346 55.3531 503.765 45.8663 490.45 45.8663C472.399 45.8663 460.412 61.2133 460.412 86.8107C460.412 109.547 471.433 124.343 490.07 124.343C507.742 124.343 519.346 107.859 519.346 89.2738V76.3842Z" fill="black"></path><path d="M557.706 134.959H555.447C557.895 123.619 557.895 108.865 557.895 92.037V21.1312C557.895 10.5477 552.435 6.95684 544.716 2.42105V0.720123H574.852V61.9741C579.371 47.9887 591.797 36.636 609.7 36.636C633.434 36.636 651.706 54.0327 651.706 84.2845C651.706 115.294 631.372 134.959 607.062 134.959C589.741 134.959 577.302 125.698 572.405 115.483C570.326 124.181 564.488 131.177 557.706 134.959ZM574.839 95.2517C574.839 115.663 590.278 125.315 603.284 125.315C621.17 125.315 633.232 110.195 633.232 84.2845C633.232 61.9741 622.124 47.2252 603.848 47.2252C586.527 47.2252 574.839 63.8565 574.839 82.3946V95.2517Z" fill="black"></path><path d="M683.731 112.412C683.731 124.881 686.385 126.581 694.537 131.691V133.013H656.42V131.691C664.571 126.59 667.225 124.89 667.225 112.412V20.3673C667.225 9.97694 661.538 6.57648 654.334 2.04253V0.720123H683.733L683.731 112.412Z" fill="black"></path><path d="M786 83.9621H717.396C717.396 108.981 729.452 124.524 750.001 124.524C764.695 124.524 775.256 117.324 781.098 102.358L785.054 103.684C780.721 123.576 766.592 134.959 744.909 134.959C719.654 134.959 699.111 117.52 699.111 86.8153C699.111 56.1109 719.28 36.3872 744.161 36.3872C770.733 36.3872 786 54.0156 786 83.9621ZM767.717 76.5735C767.34 60.0913 762.442 44.1623 743.969 44.1623C728.71 44.1623 719.468 57.2344 717.772 76.5735H767.717Z" fill="black"></path>
+      </svg>
+    </a>
+
+    <!-- Search -->
+    <div class="search" data-search>
+      <form class="search__form" action="/search" method="get" role="search">
+        <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          name="q"
+          placeholder="{{ section.settings.search_placeholder }}"
+          autocomplete="off"
+          data-search-input
+          aria-label="Search"
+        >
+        <button type="button" class="search__clear" aria-label="Clear search" data-search-clear hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>
+          </svg>
+        </button>
+        <button type="submit" class="search__submit" aria-label="Search">Search</button>
+      </form>
+
+      <!-- Dropdown panel: pills (left) + live product suggestions (right) -->
+      <div class="search__panel" data-search-panel hidden>
+        <div class="search__inner">
+          <div class="search__trending">
+            <h4 data-search-heading>Trending</h4>
+            <ul class="search__pills" data-search-pills></ul>
+          </div>
+          <div class="search__results">
+            <h4>Product Suggestions</h4>
+            <div class="search__products" data-search-results></div>
+            <a class="search__all" data-search-all href="/search">View all results</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Icons -->
+    <div class="site-header__icons">
+      <a href="/account" class="icon-btn" aria-label="Account">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 33" fill="none">
+          <path d="M15.5 2C18.2522 2 20.8118 2.8241 22.9463 4.23828C27.1544 6.58927 30 11.0872 30 16.25C30 23.8439 23.8439 30 16.25 30C11.0872 30 6.58927 27.1544 4.23828 22.9463C2.8241 20.8118 2 18.2522 2 15.5C2 8.04416 8.04416 2 15.5 2ZM15.5 2.84961C8.5136 2.84961 2.84961 8.5136 2.84961 15.5C2.84961 22.4864 8.5136 28.1504 15.5 28.1504C22.4864 28.1504 28.1504 22.4864 28.1504 15.5C28.1504 8.51361 22.4864 2.84964 15.5 2.84961Z" fill="#1A1817"></path><path d="M15.5 18.5C20.0832 18.5 23.1114 20.983 24.3564 24.5293C22.0744 26.7679 18.9492 28.1504 15.5 28.1504C12.0505 28.1504 8.92463 26.7682 6.64258 24.5293C7.88757 20.9828 10.9166 18.5 15.5 18.5Z" fill="white"></path><path d="M15.5002 18.4999C20.4746 18.5 23.6172 21.4249 24.636 25.4598C24.4043 25.6724 24.1653 25.8769 23.9192 26.0731C23.5838 24.4793 22.9083 23.0778 21.9299 21.9784C20.4959 20.3672 18.3564 19.3369 15.5002 19.3368C12.6441 19.3368 10.5046 20.3672 9.07056 21.9784C8.09409 23.0756 7.41841 24.4735 7.08228 26.0634C6.83643 25.8669 6.59784 25.6619 6.36646 25.4491C7.38809 21.4196 10.5301 18.4999 15.5002 18.4999Z" fill="black"></path><circle cx="15.5" cy="13.25" r="5.575" fill="white" stroke="black" stroke-width="0.85"></circle>
+        </svg>
+      </a>
+      <a href="/pages/wishlist" class="icon-btn" aria-label="Wishlist">
+        <svg width="28" height="28" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <title>Heart icon</title><path d="M10.0448 35.9805C8.85698 32.4138 8.67551 28.738 9.53336 25.3644C10.9274 19.8591 14.5485 16.3343 19.4647 15.3608C20.2153 15.2098 21.5846 15 22.36 15C24.5541 15 26.7977 15.7469 29.0001 16.905C32.415 18.7009 35.5 21.7557 38.453 26.0525C38.552 26.1952 38.7252 26.2539 38.8902 26.2539C38.8902 26.2539 39.3026 26.1784 39.4923 25.9098C42.5278 21.5879 46.0005 18.5415 49.4896 16.7456C52.5334 15.1846 55.5194 14.6727 58.4311 15.2685C63.2731 16.2588 67.1252 20.2283 68.4779 25.6245C69.3276 29.0066 69.1378 32.6991 67.9253 36.3162C66.5395 40.4283 63.9247 44.2804 60.1468 47.7631C55.3297 52.0096 48.8792 57.4645 41.67 61.946C41.2245 62.2229 40.8533 62.4663 40.5481 62.6677C39.7398 63.1964 38.5272 63.0621 37.4054 62.4915C37.1497 62.3656 36.894 62.1642 36.5806 61.9627C30.3446 58.0352 24.2571 53.3355 17.9799 47.6121C14.2516 44.2132 11.3811 40.0507 10.02 35.9889L10.0448 35.9805Z" fill="#ffffff"></path><path d="M71.384 27.872C70.56 24.648 68.856 21.912 66.584 19.952C64.552 17.096 61.64 15.104 58.272 14.424C55.168 13.8 51.832 14.328 48.616 15.944C45.424 17.552 42 20.176 39.192 23.76C38.936 24.08 38.744 24.088 38.464 23.792C38.04 23.344 33.096 17.48 29.176 15.728C25.936 14.288 22.864 13.688 19.584 14.376C16.992 14.912 14.592 16.184 12.656 18.152C10.744 20.088 9.35203 22.592 8.63203 25.392C7.72803 28.888 7.91203 32.68 9.16003 36.36C10.528 40.392 13.104 44.32 16.776 47.688C17.624 48.664 18.52 49.432 19.536 50.336C25.752 55.912 31.784 60.488 37.976 64.32L38.776 64.824C39.88 65.52 40.84 65.888 41.432 65.888C42.024 65.888 42.512 65.592 43.44 65C43.736 64.808 44.088 64.584 44.512 64.32C51.672 59.944 58.064 54.632 62.84 50.488C70.136 43.888 73.328 35.432 71.392 27.872H71.384ZM10.776 35.712C9.62403 32.312 9.44803 28.808 10.28 25.592C11.632 20.344 15.144 16.984 19.912 16.056C20.64 15.912 21.968 15.712 22.72 15.712C24.848 15.712 27.024 16.424 29.16 17.528C32.472 19.24 35.464 22.152 38.328 26.248C38.424 26.384 38.592 26.44 38.752 26.44C38.752 26.44 39.152 26.368 39.336 26.112C42.28 21.992 45.648 19.088 49.032 17.376C51.984 15.888 54.88 15.4 57.704 15.968C62.4 16.912 66.136 20.696 67.448 25.84C68.272 29.064 68.088 32.584 66.912 36.032C65.568 39.952 63.032 43.624 59.368 46.944C54.696 50.992 48.44 56.192 41.448 60.464C41.016 60.728 40.656 60.96 40.36 61.152C39.576 61.656 38.4 61.528 37.312 60.984C37.064 60.864 36.816 60.672 36.512 60.48C30.464 56.736 24.56 52.256 18.472 46.8C14.856 43.56 12.072 39.592 10.752 35.72L10.776 35.712Z" fill="#1A1817"></path>
+        </svg>
+      </a>
+      <a href="/cart" class="icon-btn cart-btn" aria-label="Cart">
+        <svg width="28" height="28" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <title>Cart icon</title><path d="M16.536 67.216C16.56 67.256 16.592 67.296 16.624 67.328C16.632 67.336 16.64 67.352 16.648 67.36C16.648 67.36 16.664 67.376 16.672 67.384L18.528 68.856C18.624 68.936 18.744 68.976 18.872 68.976H63C63.288 68.976 63.52 68.76 63.552 68.472L67.232 28.024C67.248 27.84 67.176 27.664 67.032 27.544L65.248 26.072C65.136 25.984 65 25.944 64.864 25.952C64.856 25.952 64.848 25.952 64.832 25.952H50.744V22.608C50.744 19.32 49.336 16.168 46.88 13.976C44.392 11.752 41.176 10.728 37.84 11.104C31.992 11.752 27.584 16.832 27.584 22.904V25.952H13.36C13.208 25.952 13.056 26.016 12.952 26.128C12.848 26.24 12.8 26.392 12.808 26.552L16.488 67C16.488 67.016 16.496 67.024 16.496 67.04C16.496 67.08 16.512 67.128 16.536 67.168C16.536 67.184 16.552 67.208 16.56 67.224L16.536 67.216ZM49.616 25.952H48.512V22.608C48.512 19.856 47.312 17.256 45.216 15.472C43.12 13.688 40.344 12.912 37.592 13.36C33.128 14.072 29.76 18.16 29.76 22.864V25.952H28.656V22.904C28.656 17.392 32.648 12.784 37.936 12.2C40.96 11.864 43.872 12.784 46.12 14.8C48.344 16.784 49.616 19.632 49.616 22.608V25.952ZM30.864 25.952V22.864C30.864 18.696 33.832 15.08 37.768 14.448C40.2 14.056 42.656 14.736 44.504 16.312C46.352 17.888 47.416 20.184 47.416 22.608V25.952H30.872H30.864ZM64.208 27.056L64.128 27.928L64 29.28C64 29.28 64 29.288 64 29.296L63.984 29.424L60.624 66.4H18.736H17.52L13.944 27.056H28.112H30.32H47.968H50.176H64.216H64.208Z" fill="#1A1817"></path>
+        </svg>
+        {% if cart.item_count > 0 -%}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {%- endif %}
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== DESKTOP NAV WITH MEGA MENU ===== -->
+  <nav class="main-nav" aria-label="Main">
+   <ul class="main-nav__list">
+  {% for link in main.links %}
+    {% assign mega_img = blank %}
+    {% assign mega_href = '' %}
+    {% assign rows = 8 %}
+    {% case link.title %}
+      {% when 'New & Trending' %}
+        {% assign mega_img = section.settings.new_image %}
+        {% assign mega_href = section.settings.new_link %}
+      {% when 'Holiday' %}
+        {% assign mega_img = section.settings.holiday_image %}
+        {% assign mega_href = section.settings.holiday_link %}
+        {% assign rows = 5 %}
+      {% when 'Room' %}
+        {% assign mega_img = section.settings.room_image %}
+        {% assign mega_href = section.settings.room_link %}
+        {% assign rows = 5 %}
+      {% when 'Rug Type' %}
+        {% assign mega_img = section.settings.rug_image %}
+        {% assign mega_href = section.settings.rug_link %}
+      {% when 'Collaborations' %}
+        {% assign mega_img = section.settings.collab_image %}
+        {% assign mega_href = section.settings.collab_link %}
+        {% assign rows = 5 %}
+      {% when 'Decor' %}
+        {% assign mega_img = section.settings.decor_image %}
+        {% assign mega_href = section.settings.decor_link %}
+        {% assign rows = 5 %}
+    {% endcase %}
+
+    <li class="main-nav__item{% if link.links.size > 0 %} has-mega{% endif %}">
+      <a href="{{ link.url }}" class="main-nav__link{% if link.title == 'SALE' %} is-sale{% endif %}" title="{{ link.title }}">{{ link.title }}</a>
+
+      {% if link.links.size > 0 %}
+        <div class="mega{% if link.title == 'Color' %} mega--swatch{% endif %}{% if mega_img == blank %} mega--noimg{% endif %}">
+          <div class="mega__inner">
+            <div class="mega__cols">
+              {% for col in link.links %}
+                {% assign col_rows = rows %}
+                {% if link.title == 'Holiday' and forloop.first %}
+                  {% assign col_rows = 6 %}
+                {% endif %}
+
+                <div class="mega__col">
+                  <a href="{{ col.url }}" class="mega__heading" title="{{ col.title }}">{{ col.title }}</a>
+
+                  {% if link.title == 'Color' %}
+                    <div class="swatch-grid">
+                      {% for item in col.links %}
+                        {% unless item.title contains 'Shop All' %}
+                          {% assign c1 = '#cccccc' %}
+                          {% assign c2 = '#999999' %}
+                          {% case item.title %}
+                            {% when 'Blue' %}{% assign c1 = '#6aa0d4' %}{% assign c2 = '#3d86c6' %}
+                            {% when 'Brown' %}{% assign c1 = '#d4cba9' %}{% assign c2 = '#6e655c' %}
+                            {% when 'Green' %}{% assign c1 = '#a6c79c' %}{% assign c2 = '#8fb284' %}
+                            {% when 'Red' %}{% assign c1 = '#d45454' %}{% assign c2 = '#8c4c4c' %}
+                            {% when 'Beige' %}{% assign c1 = '#f1efdc' %}{% assign c2 = '#e0d6c8' %}
+                            {% when 'Pink' %}{% assign c1 = '#f5afdc' %}{% assign c2 = '#f195d1' %}
+                            {% when 'Black' %}{% assign c1 = '#5a5654' %}{% assign c2 = '#332f2d' %}
+                            {% when 'Grey' %}{% assign c1 = '#d6d6d6' %}{% assign c2 = '#8a8a8a' %}
+                            {% when 'White' %}{% assign c1 = '#f7f5ec' %}{% assign c2 = '#fbfbfb' %}
+                            {% when 'Orange' %}{% assign c1 = '#d4957a' %}{% assign c2 = '#c6764c' %}
+                            {% when 'Yellow' %}{% assign c1 = '#f2dd8f' %}{% assign c2 = '#ead070' %}
+                            {% when 'Black & White' %}{% assign c1 = '#f2f2f4' %}{% assign c2 = '#332f2d' %}
+                          {% endcase %}
+                          <a href="{{ item.url }}" class="swatch" aria-label="{{ item.title }}" title="{{ item.title }}" style="--c1: {{ c1 }}; --c2: {{ c2 }};">
+                            <span class="swatch__dot"></span>
+                            <span class="swatch__label">{{ item.title }}</span>
+                          </a>
+                        {% endunless %}
+                      {% endfor %}
+                    </div>
+                  {% elsif col.links.size > 0 %}
+                    <ul class="mega__list" style="--rows: {{ col_rows }};">
+                      {% for item in col.links %}
+                        {% unless item.title contains 'Shop All' or item.title == 'How It Works' or item.title contains 'Size Guide' %}
+                          <li><a href="{{ item.url }}" title="{{ item.title }}">{{ item.title }}</a></li>
+                        {% endunless %}
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+
+            {% if mega_img != blank and link.title != 'Size' and link.title != 'Color' %}
+              <a href="{{ mega_href }}" class="mega__image" title="{{ link.title }}">
+                <img src="{{ mega_img | image_url: width: 720 }}" alt="" loading="lazy">
+              </a>
+            {% endif %}
+          </div>
+
+          <!-- Bottom pill buttons -->
+          {% assign seen = '|' %}
+          <div class="mega__pills">
+            {% for col in link.links %}
+              {% for item in col.links %}
+                {% if item.title contains 'Shop All' or item.title == 'How It Works' or item.title contains 'Size Guide' %}
+                  {% assign key = '|' | append: item.title | append: '|' %}
+                  {% unless seen contains key %}
+                    <a href="{{ item.url }}" class="mega__pill" title="{{ item.title }}">{{ item.title }}</a>
+                    {% capture seen %}{{ seen }}{{ item.title }}|{% endcapture %}
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+  </nav>
+
+  <!-- ===== MOBILE DRAWER ===== -->
+  <div class="drawer" data-drawer hidden>
+    <div class="drawer__head">
+      <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close>✕</button>
+      <span class="drawer__logo">{{ shop.name }}</span>
+    </div>
+    <ul class="drawer__list">
+      {% for link in main.links %}
+        <li>
+          {% if link.links.size > 0 %}
+            <details>
+              <summary>{{ link.title }}</summary>
+              <ul class="drawer__sub">
+                {% for col in link.links %}
+                  <li><a href="{{ col.url }}">{{ col.title }}</a></li>
+                  {% for item in col.links %}
+                    <li class="drawer__sub-item"><a href="{{ item.url }}">{{ item.title }}</a></li>
+                  {% endfor %}
+                {% endfor %}
+              </ul>
+            </details>
+          {% else %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="drawer__footer">
+      <a href="/account">Sign Up / Log In</a>
+      <a href="/pages/trade-program">Trade Program</a>
+      <span>🇺🇸 USA</span>
+    </div>
+  </div>
+  <div class="drawer-overlay" data-drawer-overlay hidden></div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    background: #fff;
+    font-family: inherit;
+    overflow-x: clip;
+  }
+  .site-header * {
+    box-sizing: border-box;
+  }
+  .icon-btn {
+    background: none;
+    border: 0;
+    padding: 6px;
+    cursor: pointer;
+    color: #111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* ===== TOP ROW ===== */
+  .site-header__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px 12px;
+    margin: 0 auto;
+  }
+  .site-header__left {
+    display: contents;
+  }
+  .menu-toggle,
+  .search-toggle {
+    display: none;
+  }
+  .site-header__logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #111;
+    text-decoration: none;
+    text-align: left;
+  }
+  .site-header__logo img {
+    display: block;
+    height: 29px;
+    width: auto;
+  }
+  .site-header__icons {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .cart-count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    background: #111;
+    color: #fff;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  /* Search toggle icon swap: magnifier <-> cross */
+  .search-toggle .icon-close {
+    display: none;
+  }
+  .search-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+  .search-toggle[aria-expanded='true'] .icon-search {
+    display: none;
+  }
+
+  /* ===== SEARCH BOX ===== */
+  .search {
+    position: relative;
+    width: 100%;
+    max-width: 1362.38px;
+    justify-self: center;
+  }
+  .search__form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid #d6d6dc;
+    border-radius: 2px;
+    height: 44px;
+    padding: 0 12px;
+    background: #fff;
+    transition: border-color 0.2s ease;
+  }
+  .search__form:hover,
+  .search__form:focus-within {
+    border-color: #000;
+  }
+  .search__icon {
+    color: #666;
+    flex-shrink: 0;
+  }
+  .search__form input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: 'manrope', 'manrope Fallback', sans-serif;
+    font-size: 14px;
+    padding: 0 10px;
+    color: #111;
+    min-width: 0;
+  }
+  .search__form input::placeholder {
+    color: #6b7280;
+  }
+  .search__form input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    display: none;
+  }
+  .search__clear {
+    background: none;
+    border: 0;
+    padding: 4px;
+    margin-right: 4px;
+    color: #111;
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .search__clear[hidden] {
+    display: none;
+  }
+  .search__submit {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+  }
+
+  /* Search dropdown panel */
+  .search__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background: #f4f3ee;
+    border-top: 1px solid #e5e5e5;
+    z-index: 50;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+  .search__panel[hidden] {
+    display: none;
+  }
+  .search__inner {
+    max-width: 1362.38px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 0;
+  }
+  .search__trending {
+    position: relative;
+    background: #ebe8dd;
+    padding: 18px 20px 20px;
+  }
+  .search__trending::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: 100vw;
+    background: #ebe8dd;
+  }
+  .search__trending h4,
+  .search__results h4 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 18px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #111;
+    display: inline-block;
+    min-width: 0;
+    color: #111;
+  }
+  .search__trending h4 {
+    display: block;
+    width: 100%;
+  }
+  /* Heading hidden while typing */
+  .search__trending h4[hidden] {
+    display: none;
+  }
+  .search__pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search__pill {
+    display: block;
+    text-align: center;
+    background: #fff;
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #111;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .search__pill:hover,
+  .search__pill.is-active {
+    background: #111;
+    color: #fff;
+  }
+  .search__pills:has(.search__pill:only-child) .search__pill {
+    width: fit-content;
+    min-width: 150px;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 18px;
+    border: 1px solid #111;
+    font-weight: 600;
+  }
+  .search__results {
+    padding: 18px 0 20px 24px;
+  }
+  .search__products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .search__empty {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+  }
+  .p-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: #111;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .p-media {
+    position: relative;
+    background: #f8f8f8;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .p-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .p-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #111;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .p-title {
+    display: block;
+    color: #111;
+  }
+  .p-price {
+    display: block;
+    color: #111;
+    margin-top: 2px;
+  }
+  .p-card:hover .p-title {
+    text-decoration: underline;
+  }
+  .search__all {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .search__all[hidden] {
+    display: none;
+  }
+
+  /* ===== DESKTOP NAV + MEGA MENU ===== */
+  .main-nav {
+    position: relative;
+    filter: drop-shadow(0 1px 1px #0000000d);
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .main-nav__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 96px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'manrope', 'manrope Fallback', sans-serif;
+  }
+  .main-nav__item {
+    position: static;
+  }
+  .main-nav__link {
+    display: flex;
+    align-items: center;
+    height: 49px;
+    padding: 0 16px;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #1a1817;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .main-nav__link.is-sale {
+    color: #d0021b;
+  }
+  .main-nav__item.has-mega:hover > .main-nav__link,
+  .main-nav__item.has-mega:focus-within > .main-nav__link {
+    border-bottom-color: #1a1817;
+  }
+
+  /* Mega panel: compact height */
+  .mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #f4f3ee;
+    border-top: 1px solid #eee;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 40;
+    padding: 12px 0 14px;
+  }
+  .main-nav__item.has-mega:hover > .mega,
+  .main-nav__item.has-mega:focus-within > .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .mega {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+  }
+
+  .mega__inner {
+    max-width: 992px;
+    width: calc(100% - 48px);
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .mega__cols {
+    display: flex;
+    gap: 40px;
+    max-width: 550px;
+    flex: 1;
+    align-items: flex-start;
+  }
+  .mega__col {
+    flex: 1;
+  }
+  .mega__heading {
+    display: block;
+    font-family: 'aprisRuggable', 'aprisRuggable Fallback', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #111;
+    text-decoration: none;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #111;
+  }
+
+  .mega__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-rows: repeat(var(--rows, 8), auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 173px;
+    column-gap: 18px;
+    row-gap: 7px;
+  }
+  .mega__list li {
+    margin: 0;
+  }
+  .mega__list a {
+    display: block;
+    padding-left: 10px;
+    font-size: 14px;
+    color: #111;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mega__list a:hover {
+    text-decoration: underline;
+  }
+
+  .mega__image {
+    width: 330px;
+    height: 190px;
+    flex-shrink: 0;
+    display: block;
+    overflow: hidden;
+  }
+  .mega__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mega--noimg .mega__inner {
+    justify-content: center;
+  }
+  .mega--noimg .mega__cols {
+    justify-content: center;
+  }
+
+  .mega__pills {
+    max-width: 992px;
+    width: calc(100% - 48px);
+    margin: 10px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mega__pills:empty {
+    display: none;
+  }
+  .mega__pill {
+    background: #fff;
+    color: #111;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mega__pill:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  .mega--swatch .mega__heading {
+    display: none;
+  }
+  .mega--swatch .mega__pills {
+    justify-content: center;
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 110px);
+    justify-content: center;
+    row-gap: 18px;
+    column-gap: 30px;
+  }
+  .mega__col .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    text-decoration: none;
+    color: #111;
+    font-size: 14px;
+  }
+  .mega__col .swatch:hover .swatch__label {
+    text-decoration: underline;
+  }
+  .swatch__dot {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #e6e6e6;
+    background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
+  }
+
+  /* ===== MOBILE DRAWER ===== */
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 86%;
+    max-width: 360px;
+    background: #fff;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 16px 20px;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+  }
+  .drawer[hidden] {
+    display: none;
+  }
+  .drawer__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .drawer__logo {
+    font-family: Georgia, serif;
+    font-size: 22px;
+  }
+  .drawer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .drawer__list > li {
+    border-bottom: 1px solid #eee;
+  }
+  .drawer__list a,
+  .drawer__list summary {
+    display: block;
+    padding: 16px 0;
+    font-size: 14px;
+    color: #111;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .drawer__list summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+  }
+  .drawer__list summary::after {
+    content: '›';
+    font-size: 18px;
+    transform: rotate(90deg);
+  }
+  .drawer__list details[open] summary::after {
+    transform: rotate(-90deg);
+  }
+  .drawer__sub {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px 12px;
+  }
+  .drawer__sub li a {
+    padding: 8px 0;
+    color: #444;
+  }
+  .drawer__sub .drawer__sub-item a {
+    padding-left: 14px;
+    font-size: 13px;
+  }
+  .drawer__footer {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .drawer__footer a {
+    color: #111;
+    text-decoration: none;
+  }
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+  }
+  .drawer-overlay[hidden] {
+    display: none;
+  }
+
+  /* ===== DESKTOP (>= 990px) ===== */
+  @media (min-width: 990px) {
+    .site-header__top {
+      grid-template-columns: auto minmax(0, 1362.38px) auto;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 0px 96px;
+      height: 80px;
+    }
+    .site-header__logo {
+      font-size: 32px;
+      justify-self: start;
+    }
+    .menu-toggle,
+    .search-toggle,
+    .drawer,
+    .drawer-overlay {
+      display: none !important;
+    }
+  }
+
+  /* ===== MOBILE (< 990px) ===== */
+  @media (max-width: 989px) {
+    .site-header__top {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        'left logo icons'
+        'search search search';
+      gap: 10px 8px;
+      padding: 10px 12px;
+    }
+    .site-header__left {
+      grid-area: left;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .search-toggle {
+      display: inline-flex;
+    }
+    .site-header__logo {
+      grid-area: logo;
+      justify-self: center;
+      text-align: center;
+      font-size: 22px;
+    }
+    .site-header__icons {
+      grid-area: icons;
+      gap: 0;
+    }
+    .site-header__icons .icon-btn:first-child {
+      display: none;
+    }
+
+    /* Search row stays hidden until the search icon is tapped */
+    .search {
+      grid-area: search;
+      display: none;
+      max-width: none;
+      width: 100%;
+    }
+    .search.is-open {
+      display: block;
+    }
+    .search__form {
+      height: 40px;
+    }
+    .search__form input {
+      font-size: 16px;
+    }
+
+    .search__panel {
+      position: static;
+      transform: none;
+      left: auto;
+      width: auto;
+      border: 0;
+      box-shadow: none;
+      margin-top: 10px;
+    }
+    .search__inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .search__trending {
+      background: transparent;
+      padding: 16px 0 0;
+    }
+    .search__trending::before {
+      display: none;
+    }
+    .search__trending h4 {
+      text-align: center;
+    }
+    .search__pills {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .search__pill {
+      padding: 8px 14px;
+    }
+    .search__results {
+      padding: 16px 0 0;
+    }
+    .search__products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .search__all {
+      white-space: normal;
+      text-align: center;
+    }
+
+    .main-nav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const header = document.querySelector('[data-site-header]');
+    if (!header) return;
+
+    /* ----- Mobile drawer ----- */
+    const drawer = header.querySelector('[data-drawer]');
+    const overlay = header.querySelector('[data-drawer-overlay]');
+    const openBtn = header.querySelector('[data-menu-toggle]');
+    const closeBtn = header.querySelector('[data-menu-close]');
+
+    function openDrawer() {
+      drawer.hidden = false;
+      overlay.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.hidden = true;
+      overlay.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    openBtn && openBtn.addEventListener('click', openDrawer);
+    closeBtn && closeBtn.addEventListener('click', closeDrawer);
+    overlay && overlay.addEventListener('click', closeDrawer);
+
+    /* ----- Search ----- */
+    const search = header.querySelector('[data-search]');
+    const input = search.querySelector('[data-search-input]');
+    const clearBtn = search.querySelector('[data-search-clear]');
+    const panel = search.querySelector('[data-search-panel]');
+    const heading = search.querySelector('[data-search-heading]');
+    const pillsEl = search.querySelector('[data-search-pills]');
+    const resultsEl = search.querySelector('[data-search-results]');
+    const allLink = search.querySelector('[data-search-all]');
+    const toggle = header.querySelector('[data-search-toggle]');
+
+    const trendingItems = [
+      {% for link in trending.links %}
+        { title: {{ link.title | json }}, url: {{ link.url | json }} }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+
+    const cache = new Map();
+    let debounceTimer;
+    let requestId = 0;
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function money(v) {
+      const n = Number(v);
+      if (isNaN(n)) return '';
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function priceText(p) {
+      const min = p.price_min != null ? p.price_min : p.price;
+      const max = p.price_max;
+      if (max != null && Number(max) > Number(min)) {
+        return money(min) + '-' + money(max);
+      }
+      return money(min);
+    }
+
+    function badgeFor(p) {
+      const tags = (p.tags || []).map((t) => String(t).toLowerCase());
+      if (tags.some((t) => t.includes('best seller') || t.includes('best-seller') || t.includes('bestseller'))) return 'Best Seller';
+      if (tags.some((t) => t === 'new' || t === 'new arrivals' || t === 'new-arrivals')) return 'New';
+      if (tags.some((t) => t.includes('trending'))) return 'Trending';
+      return '';
+    }
+
+    function fetchSuggest(term) {
+      if (cache.has(term)) return cache.get(term);
+      const url = `/search/suggest.json?q=${encodeURIComponent(term)}&resources[type]=product,query&resources[limit]=8`;
+      const promise = fetch(url)
+        .then((r) => r.json())
+        .then((d) => {
+          const res = (d.resources && d.resources.results) || {};
+          return { products: res.products || [], queries: res.queries || [] };
+        })
+        .catch(() => ({ products: [], queries: [] }));
+      cache.set(term, promise);
+      return promise;
+    }
+
+    function renderProducts(list, term) {
+      const items = list.slice(0, 4);
+      resultsEl.innerHTML = items.length
+        ? items
+            .map((p) => {
+              const badge = badgeFor(p);
+              return `
+          <a href="${escapeHtml(p.url)}" class="p-card" title="${escapeHtml(p.title)}">
+            <div class="p-media">
+              <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title)}" loading="lazy">
+              ${badge ? `<span class="p-badge">${badge}</span>` : ''}
+            </div>
+            <span class="p-title">${escapeHtml(p.title)}</span>
+            <span class="p-price">${priceText(p)}</span>
+          </a>`;
+            })
+            .join('')
+        : '<p class="search__empty">No products found.</p>';
+
+      if (term) {
+        allLink.hidden = false;
+        allLink.href = `/search?q=${encodeURIComponent(term)}`;
+        allLink.textContent = `View all results for "${term}"`;
+      } else {
+        allLink.hidden = true;
+      }
+    }
+
+    async function showTerm(term) {
+      const id = ++requestId;
+      const res = await fetchSuggest(term);
+      if (id !== requestId) return;
+      renderProducts(res.products, term);
+    }
+
+    function setActivePill(el) {
+      pillsEl.querySelectorAll('.search__pill').forEach((a) => a.classList.remove('is-active'));
+      if (el) el.classList.add('is-active');
+    }
+
+    /* headingText empty = heading hidden (used while typing) */
+    function renderPills(items, headingText) {
+      if (headingText) {
+        heading.textContent = headingText;
+        heading.hidden = false;
+      } else {
+        heading.textContent = '';
+        heading.hidden = true;
+      }
+      pillsEl.innerHTML = items
+        .slice(0, 8)
+        .map(
+          (it) =>
+            `<li><a href="${escapeHtml(it.url)}" class="search__pill" data-term="${escapeHtml(it.term)}" title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</a></li>`
+        )
+        .join('');
+    }
+
+    function openPanel() {
+      panel.hidden = false;
+    }
+    function closePanel() {
+      panel.hidden = true;
+    }
+
+    function showEmpty() {
+      renderPills(
+        trendingItems.map((t) => ({ title: t.title, url: t.url, term: t.title })),
+        'Trending'
+      );
+      if (trendingItems.length) {
+        setActivePill(pillsEl.querySelector('.search__pill'));
+        showTerm(trendingItems[0].title);
+      } else {
+        resultsEl.innerHTML = '';
+        allLink.hidden = true;
+      }
+    }
+
+    async function handleTyping(value) {
+      const lower = value.toLowerCase().trim();
+      if (!lower) {
+        showEmpty();
+        return;
+      }
+
+      // 1. Filter existing trending buttons that match typed text
+      let matched = trendingItems
+        .filter((t) => t.title.toLowerCase().includes(lower))
+        .map((t) => ({
+          title: t.title,
+          url: t.url,
+          term: t.title
+        }));
+
+      // 2. Also fetch API suggestions
+      const res = await fetchSuggest(value);
+      if (input.value.trim() !== value) return;
+
+      const queryItems = (res.queries || [])
+        .map((q) => {
+          const text = (q && (q.text || q.query || q)) || '';
+          return {
+            title: text,
+            url: `/search?q=${encodeURIComponent(text)}`,
+            term: text
+          };
+        })
+        .filter((q) => q.term && !matched.some((m) => m.term.toLowerCase() === q.term.toLowerCase()));
+
+      // Combine: matched trending first, then API queries
+      let items = [...matched, ...queryItems];
+
+      // Fallback: if nothing matched, show the exact typed term
+      if (items.length === 0) {
+        items = [{
+          title: value,
+          url: `/search?q=${encodeURIComponent(value)}`,
+          term: value
+        }];
+      }
+
+      renderPills(items, '');
+      setActivePill(pillsEl.querySelector('.search__pill'));
+      showTerm(value);
+    }
+
+    /* Mobile: search icon opens the search row, cross icon closes it */
+    function setSearchOpen(open) {
+      search.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+      if (open) {
+        openPanel();
+        if (!input.value.trim()) showEmpty();
+        setTimeout(() => input.focus(), 50);
+      } else {
+        closePanel();
+      }
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSearchOpen(!search.classList.contains('is-open'));
+    });
+
+    input.addEventListener('focus', () => {
+      openPanel();
+      if (!input.value.trim()) showEmpty();
+    });
+
+    input.addEventListener('input', () => {
+      const value = input.value.trim();
+      clearBtn.hidden = !value;
+      openPanel();
+      clearTimeout(debounceTimer);
+      if (!value) {
+        showEmpty();
+        return;
+      }
+      debounceTimer = setTimeout(() => handleTyping(value), 250);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      clearBtn.hidden = true;
+      openPanel();
+      showEmpty();
+      input.focus();
+    });
+
+    /* Pill hover (and keyboard focus) changes the product suggestions */
+    pillsEl.addEventListener('mouseover', (e) => {
+      const pill = e.target.closest('.search__pill');
+      if (!pill) return;
+      setActivePill(pill);
+      showTerm(pill.dataset.term);
+    });
+    pillsEl.addEventListener('focusin', (e) => {
+      const pill = e.target.closest('.search__pill');
+      if (!pill) return;
+      setActivePill(pill);
+      showTerm(pill.dataset.term);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!search.contains(e.target) && !toggle.contains(e.target)) closePanel();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setSearchOpen(false);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Site header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu" },
+    { "type": "link_list", "id": "trending_menu", "label": "Trending menu (search panel)" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Shop New Arrivals, Trending, Runners, Round Rugs"
+    },
+    { "type": "image_picker", "id": "new_image", "label": "New & Trending image" },
+    { "type": "url", "id": "new_link", "label": "New & Trending image link" },
+    { "type": "image_picker", "id": "holiday_image", "label": "Holiday image" },
+    { "type": "url", "id": "holiday_link", "label": "Holiday image link" },
+    { "type": "image_picker", "id": "room_image", "label": "Room image" },
+    { "type": "url", "id": "room_link", "label": "Room image link" },
+    { "type": "image_picker", "id": "rug_image", "label": "Rug Type image" },
+    { "type": "url", "id": "rug_link", "label": "Rug Type image link" },
+    { "type": "image_picker", "id": "collab_image", "label": "Collaborations image" },
+    { "type": "url", "id": "collab_link", "label": "Collaborations image link" },
+    { "type": "image_picker", "id": "decor_image", "label": "Decor image" },
+    { "type": "url", "id": "decor_link", "label": "Decor image link" }
+  ],
+  "presets": [{ "name": "Site header" }]
+}
+{% endschema %}

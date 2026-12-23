@@ -1,0 +1,679 @@
+{% comment %} Announcement bar: multiple slides, partial text link, country selector with flag images and popup {% endcomment %}
+{% liquid
+  assign s_previous = 'announcement_bar.previous' | t
+  if s_previous contains 'Translation missing'
+    assign s_previous = 'Previous announcement'
+  endif
+
+  assign s_next = 'announcement_bar.next' | t
+  if s_next contains 'Translation missing'
+    assign s_next = 'Next announcement'
+  endif
+
+  assign s_close = 'announcement_bar.close' | t
+  if s_close contains 'Translation missing'
+    assign s_close = 'Close'
+  endif
+
+  assign s_trade = 'announcement_bar.trade_program' | t
+  if s_trade contains 'Translation missing'
+    assign s_trade = 'Trade Program'
+  endif
+
+  assign s_title = 'announcement_bar.title' | t
+  if s_title contains 'Translation missing'
+    assign s_title = 'Select Your Country'
+  endif
+
+  assign s_desc = 'announcement_bar.description' | t
+  if s_desc contains 'Translation missing'
+    assign s_desc = 'Please select your location below so we can display the correct prices, information, and delivery times for your shipping destination.'
+  endif
+
+  assign s_change = 'announcement_bar.change_country' | t
+  if s_change contains 'Translation missing'
+    assign s_change = 'Change your shipping country'
+  endif
+
+  assign s_language = 'announcement_bar.language' | t
+  if s_language contains 'Translation missing'
+    assign s_language = 'Language'
+  endif
+
+  assign s_go = 'announcement_bar.go' | t
+  if s_go contains 'Translation missing'
+    assign s_go = 'GO'
+  endif
+
+  assign c_us = 'announcement_bar.countries.us' | t
+  if c_us contains 'Translation missing'
+    assign c_us = 'United States ($USD)'
+  endif
+  assign c_au = 'announcement_bar.countries.au' | t
+  if c_au contains 'Translation missing'
+    assign c_au = 'Australia ($AUD)'
+  endif
+  assign c_ca = 'announcement_bar.countries.ca' | t
+  if c_ca contains 'Translation missing'
+    assign c_ca = 'Canada ($CAD)'
+  endif
+  assign c_de = 'announcement_bar.countries.de' | t
+  if c_de contains 'Translation missing'
+    assign c_de = 'Germany & Austria (€EUR)'
+  endif
+  assign c_eu = 'announcement_bar.countries.eu' | t
+  if c_eu contains 'Translation missing'
+    assign c_eu = 'Europe (€EUR)'
+  endif
+  assign c_fr = 'announcement_bar.countries.fr' | t
+  if c_fr contains 'Translation missing'
+    assign c_fr = 'France (€EUR)'
+  endif
+  assign c_gb = 'announcement_bar.countries.gb' | t
+  if c_gb contains 'Translation missing'
+    assign c_gb = 'United Kingdom (£GBP)'
+  endif
+
+  assign h_us = 'announcement_bar.short.us' | t
+  if h_us contains 'Translation missing'
+    assign h_us = 'USA'
+  endif
+  assign h_au = 'announcement_bar.short.au' | t
+  if h_au contains 'Translation missing'
+    assign h_au = 'Australia'
+  endif
+  assign h_ca = 'announcement_bar.short.ca' | t
+  if h_ca contains 'Translation missing'
+    assign h_ca = 'Canada'
+  endif
+  assign h_de = 'announcement_bar.short.de' | t
+  if h_de contains 'Translation missing'
+    assign h_de = 'Germany'
+  endif
+  assign h_eu = 'announcement_bar.short.eu' | t
+  if h_eu contains 'Translation missing'
+    assign h_eu = 'Europe'
+  endif
+  assign h_fr = 'announcement_bar.short.fr' | t
+  if h_fr contains 'Translation missing'
+    assign h_fr = 'France'
+  endif
+  assign h_gb = 'announcement_bar.short.gb' | t
+  if h_gb contains 'Translation missing'
+    assign h_gb = 'UK'
+  endif
+%}
+<div
+  class="announcement-bar"
+  data-announcement
+  data-current-country="{{ localization.country.iso_code }}"
+  data-current-locale="{{ localization.language.iso_code }}"
+  style="--ab-bg: {{ section.settings.bg_color }}; --ab-color: {{ section.settings.text_color }}; --ab-hover: {{ section.settings.hover_color }};"
+>
+  <div class="announcement-bar__inner">
+    {% if section.blocks.size > 1 %}
+      <button class="announcement-bar__nav left" type="button" aria-label="{{ s_previous }}" data-ab-prev>
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" version="1.1" viewBox="0 0 17 17" height="12" width="12" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path>
+        </svg>
+      </button>
+    {% endif %}
+
+    <div class="announcement-bar__slides">
+      {% for block in section.blocks %}
+        {% assign slide_text = block.settings.text %}
+        {% assign link_part = block.settings.link_text %}
+        <div class="announcement-bar__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank and link_part != blank and slide_text contains link_part %}
+            {% assign parts = slide_text | split: link_part %}
+            <span class="announcement-bar__text">{{ parts[0] }}<a href="{{ block.settings.link }}" class="announcement-bar__link">{{ link_part }}</a>{{ parts[1] }}</span>
+          {% else %}
+            <span class="announcement-bar__text">{{ slide_text }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <button class="announcement-bar__nav right" type="button" aria-label="{{ s_next }}" data-ab-next>
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" version="1.1" viewBox="0 0 17 17" height="12" width="12" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path>
+        </svg>
+      </button>
+    {% endif %}
+  </div>
+
+  <div class="announcement-bar__right">
+    <a href="/pages/trade-program">{{ s_trade }}</a>
+    <span class="announcement-bar__sep">|</span>
+    <button class="announcement-bar__country" type="button" data-ab-country-btn aria-haspopup="dialog">
+      <img class="announcement-bar__flag" data-ab-flag src="https://flagcdn.com/w40/us.png" alt="" width="18" height="12">
+      <span data-ab-short>{{ h_us }}</span>
+    </button>
+  </div>
+</div>
+
+<!-- Country popup -->
+<div class="ab-modal" data-ab-modal hidden>
+  <div class="ab-modal__backdrop" data-ab-close></div>
+  <div class="ab-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="ab-modal-title">
+    <button class="ab-modal__close" type="button" aria-label="{{ s_close }}" data-ab-close>
+      <svg stroke="currentColor" fill="currentColor" stroke-width="0" version="1.1" viewBox="0 0 17 17" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.207 8.5l6.646 6.646-0.707 0.707-6.646-6.646-6.646 6.646-0.707-0.707 6.646-6.646-6.647-6.646 0.707-0.707 6.647 6.646 6.646-6.646 0.707 0.707-6.646 6.646z"></path>
+      </svg>
+    </button>
+
+    {% form 'localization', id: 'ab-localization-form' %}
+      <input type="hidden" name="country_code" data-ab-country-input value="{{ localization.country.iso_code }}">
+      <input type="hidden" name="locale_code" data-ab-locale-input value="{{ localization.language.iso_code }}">
+      <input type="hidden" name="return_to" value="{{ request.path }}">
+
+      <h2 class="ab-modal__title" id="ab-modal-title">{{ s_title }}</h2>
+      <p class="ab-modal__text">{{ s_desc }}</p>
+
+      <span class="ab-modal__label">{{ s_change }}</span>
+      <div class="ab-select" data-ab-select>
+        <button class="ab-select__btn" type="button" data-ab-select-btn aria-haspopup="listbox" aria-expanded="false">
+          <img class="ab-select__flag" data-ab-select-flag src="https://flagcdn.com/w40/us.png" alt="" width="20" height="14">
+          <span class="ab-select__text" data-ab-select-text>{{ c_us }}</span>
+          <svg stroke="currentColor" fill="currentColor" stroke-width="0" version="1.1" viewBox="0 0 17 17" height="12" width="12" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.354 5.075l-7.855 7.854-7.853-7.854 0.707-0.707 7.145 7.146 7.148-7.147 0.708 0.708z"></path>
+          </svg>
+        </button>
+        <ul class="ab-select__list" role="listbox" data-ab-select-list hidden></ul>
+      </div>
+
+      <span class="ab-modal__label">{{ s_language }}</span>
+      <div class="ab-lang" aria-disabled="true">
+        <span data-ab-lang-text>English (EN)</span>
+      </div>
+
+      <button class="ab-modal__go" type="button" data-ab-go>{{ s_go }}</button>
+    {% endform %}
+  </div>
+</div>
+
+<style>
+  .announcement-bar {
+    position: relative;
+    display: grid;
+    font-family: 'manrope', 'manrope Fallback';
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: var(--ab-bg, #66776a);
+    color: var(--ab-color, #fff);
+    font-size: 12px;
+    letter-spacing: 0.28px;
+    height: 37px;
+    line-height: 21px;
+    padding: 0 96px;
+  }
+  .announcement-bar__inner {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .announcement-bar__slides { position: relative; }
+  .announcement-bar__slide { display: none; }
+  .announcement-bar__slide.is-active { display: block; }
+  .announcement-bar__text { color: inherit; font-weight: 500; text-decoration: none; }
+  .announcement-bar a.announcement-bar__link {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+  .announcement-bar a.announcement-bar__link:hover,
+  .announcement-bar a.announcement-bar__link:focus-visible {
+    color: var(--ab-hover, #000);
+    outline: none;
+  }
+  .announcement-bar__nav {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 16px;
+    padding: 0;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+  .announcement-bar__nav.left { margin-right: 8px; }
+  .announcement-bar__nav.right { margin-left: 8px; }
+  .announcement-bar__nav:hover { opacity: 1; }
+  .announcement-bar__nav svg { fill: currentColor; stroke: currentColor; }
+
+  .announcement-bar__right {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .announcement-bar__right a {
+    color: inherit;
+    line-height: 18px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .announcement-bar__right a:hover,
+  .announcement-bar__right a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
+  }
+  .announcement-bar__sep { width: 4px; height: 21px; }
+  .announcement-bar__country {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .announcement-bar__country:hover,
+  .announcement-bar__country:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
+  }
+  .announcement-bar__flag {
+    width: 24px;
+    height: 18px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ===== Country popup ===== */
+  .ab-modal[hidden] { display: none; }
+  .ab-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .ab-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+  }
+  .ab-modal__dialog {
+    position: relative;
+    background: #fff;
+    font-family: 'manrope', 'manrope Fallback';
+    width: 100%;
+    max-width: 420px;
+    margin: 0 8px;
+    padding: 32px 40px;
+    color: #111;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  }
+  .ab-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: 0;
+    line-height: 1;
+    cursor: pointer;
+    color: #111;
+    padding: 4px;
+  }
+  .ab-modal__title {
+    font-family: 'aprisRuggable', 'aprisRuggable Fallback';
+    font-weight: 400;
+    font-size: 40px;
+    margin: 0 0 16px 0;
+    line-height: 50px;
+  }
+  .ab-modal__text {
+    font-size: 14px;
+    line-height: 21px;
+    color: #1a1817;
+    margin: 0 0 32px;
+  }
+  .ab-modal__label {
+    display: block;
+    font-size: 14px;
+    line-height: 21px;
+    margin-bottom: 8px;
+  }
+  .ab-select {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .ab-select__btn {
+    width: 100%;
+    height: 55px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #b3b3b3;
+    border-radius: 0;
+    font: inherit;
+    font-size: 14px;
+    color: #111;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ab-select__btn:hover { border: 1px solid #111; }
+  .ab-select__flag {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .ab-select__text { flex: 1; }
+  .ab-select__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #9a9a9a;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .ab-select__list[hidden] { display: none; }
+  .ab-select__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #111;
+  }
+  .ab-select__list li:hover { background: #ebe8dd; }
+  .ab-select__list img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+  }
+  .ab-lang {
+    height: 52px;
+    padding: 0 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    background: #e6e6e6;
+    border: 1px solid #e6e6e6;
+    font-size: 15px;
+    color: #111;
+    cursor: default;
+    user-select: none;
+  }
+  .ab-modal__go {
+    width: 100%;
+    height: 57px;
+    margin-top: 8px;
+    background: #974f36;
+    color: #fff;
+    border: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ab-modal__go:hover { background: #7f4029; }
+
+  /* Mobile: right side hidden */
+  @media (max-width: 989px) {
+    .announcement-bar {
+      grid-template-columns: 1fr;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+    .announcement-bar__inner { grid-column: 1; }
+    .announcement-bar__right { display: none; }
+    .ab-modal__dialog { padding: 28px 22px; }
+    .ab-modal__title { font-size: 28px; }
+  }
+</style>
+
+<script>
+(function () {
+  // Prevent double initialisation if the section is rendered more than once
+  if (window.abAnnouncementInit) return;
+  window.abAnnouncementInit = true;
+
+  const bar = document.querySelector('[data-announcement]');
+  const modal = document.querySelector('[data-ab-modal]');
+
+  if (!modal) return;
+
+  // Move popup to <body> so header transforms / sticky positioning can't break it
+  if (modal.parentElement !== document.body) {
+    document.body.appendChild(modal);
+  }
+
+  /* ----- Slides ----- */
+  if (bar) {
+    const slides = bar.querySelectorAll('.announcement-bar__slide');
+
+    if (slides.length > 1) {
+      let index = 0;
+      let timer;
+
+      function show(i) {
+        slides[index].classList.remove('is-active');
+        index = (i + slides.length) % slides.length;
+        slides[index].classList.add('is-active');
+      }
+
+      function restart() {
+        clearInterval(timer);
+        timer = setInterval(() => show(index + 1), 5000);
+      }
+
+      const nextBtn = bar.querySelector('[data-ab-next]');
+      const prevBtn = bar.querySelector('[data-ab-prev]');
+
+      nextBtn?.addEventListener('click', () => {
+        show(index + 1);
+        restart();
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        show(index - 1);
+        restart();
+      });
+
+      restart();
+    }
+  }
+
+  /* ----- Country selector ----- */
+  // country = Shopify market country code, locale = Shopify language code
+  // Europe: 'IT' is a placeholder, replace with a European country you added in Settings > Markets
+  const countries = [
+    { code: 'US', flag: 'us', country: 'US', locale: 'en', label: {{ c_us | json }}, short: {{ h_us | json }}, lang: 'English (EN)' },
+    { code: 'AU', flag: 'au', country: 'AU', locale: 'en', label: {{ c_au | json }}, short: {{ h_au | json }}, lang: 'English (EN)' },
+    { code: 'CA', flag: 'ca', country: 'CA', locale: 'en', label: {{ c_ca | json }}, short: {{ h_ca | json }}, lang: 'English (EN)' },
+    { code: 'DE', flag: 'de', country: 'DE', locale: 'de', label: {{ c_de | json }}, short: {{ h_de | json }}, lang: 'Deutsch (DE)' },
+    { code: 'EU', flag: 'eu', country: 'IT', locale: 'en', label: {{ c_eu | json }}, short: {{ h_eu | json }}, lang: 'English (EN)' },
+    { code: 'FR', flag: 'fr', country: 'FR', locale: 'fr', label: {{ c_fr | json }}, short: {{ h_fr | json }}, lang: 'Français (FR)' },
+    { code: 'GB', flag: 'gb', country: 'GB', locale: 'en', label: {{ c_gb | json }}, short: {{ h_gb | json }}, lang: 'English (EN)' }
+  ];
+
+  const flagUrl = (code) => `https://flagcdn.com/w40/${code}.png`;
+
+  const form = modal.querySelector('#ab-localization-form');
+  const countryInput = modal.querySelector('[data-ab-country-input]');
+  const localeInput = modal.querySelector('[data-ab-locale-input]');
+  const selectWrap = modal.querySelector('[data-ab-select]');
+  const selectBtn = modal.querySelector('[data-ab-select-btn]');
+  const selectFlag = modal.querySelector('[data-ab-select-flag]');
+  const selectText = modal.querySelector('[data-ab-select-text]');
+  const selectList = modal.querySelector('[data-ab-select-list]');
+  const langText = modal.querySelector('[data-ab-lang-text]');
+  const goBtn = modal.querySelector('[data-ab-go]');
+
+  if (!form || !countryInput || !localeInput || !selectWrap || !selectBtn || !selectFlag || !selectText || !selectList || !goBtn) {
+    return;
+  }
+
+  // Current market comes from Shopify, so the buttons always match the real market
+  const currentCountry = bar ? bar.dataset.currentCountry : '';
+  const currentLocale = bar ? bar.dataset.currentLocale : '';
+
+  const current =
+    countries.find((c) => c.country === currentCountry && c.locale === currentLocale) ||
+    countries.find((c) => c.country === currentCountry) ||
+    countries[0];
+
+  let pending = current;
+  let lastTrigger = null;
+
+  // Queries the DOM at call time, so header, announcement bar and footer buttons are all included
+  function applyToButtons(country) {
+    document.querySelectorAll('[data-ab-flag]').forEach((flag) => {
+      flag.src = flagUrl(country.flag);
+    });
+    document.querySelectorAll('[data-ab-short]').forEach((label) => {
+      label.textContent = country.short;
+    });
+  }
+
+  function applyToSelect(country) {
+    selectFlag.src = flagUrl(country.flag);
+    selectText.textContent = country.label;
+    if (langText) langText.textContent = country.lang;
+  }
+
+  // Build dropdown list
+  selectList.innerHTML = countries
+    .map((country) => `
+      <li role="option" data-code="${country.code}">
+        <img src="${flagUrl(country.flag)}" alt="">
+        <span>${country.label}</span>
+      </li>
+    `)
+    .join('');
+
+  function setList(open) {
+    selectList.hidden = !open;
+    selectBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  selectBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setList(selectList.hidden);
+  });
+
+  // Choosing a country only updates the popup; the page changes on GO
+  selectList.addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-code]');
+    if (!li) return;
+
+    pending = countries.find((c) => c.code === li.dataset.code) || countries[0];
+    applyToSelect(pending);
+    setList(false);
+  });
+
+  function openModal(trigger) {
+    lastTrigger = trigger || null;
+    pending = current;
+    applyToSelect(pending);
+    setList(false);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    setList(false);
+    document.body.style.overflow = '';
+    if (lastTrigger && document.contains(lastTrigger)) {
+      lastTrigger.focus();
+    }
+  }
+
+  // Open popup from any country button (header, announcement bar, footer, drawer)
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-ab-country-btn]');
+    if (!trigger) return;
+    openModal(trigger);
+  });
+
+  modal.querySelectorAll('[data-ab-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+  // Close dropdown when clicking outside it
+  document.addEventListener('click', (e) => {
+    if (!selectWrap.contains(e.target)) {
+      setList(false);
+    }
+  });
+
+  // GO: submit Shopify localization form (switches language + market, so the whole page changes)
+  goBtn.addEventListener('click', () => {
+    countryInput.value = pending.country;
+    localeInput.value = pending.locale;
+    form.submit();
+  });
+
+  // Used by the header and footer scripts to re-sync their flag/text
+  window.abSync = () => applyToButtons(current);
+
+  applyToSelect(current);
+  applyToButtons(current);
+
+  // Footer and header render after this script, so sync again once the page is parsed and loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => applyToButtons(current));
+  }
+  window.addEventListener('load', () => applyToButtons(current));
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#66776A" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#FFFFFF" },
+    { "type": "color", "id": "hover_color", "label": "Link hover color", "default": "#000000" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Full text", "default": "Extended 60-day Returns For The Holidays" },
+        { "type": "text", "id": "link_text", "label": "Part of text to link (exact words from Full text)" },
+        { "type": "url", "id": "link", "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Announcement bar", "blocks": [{ "type": "slide" }] }
+  ]
+}
+{% endschema %}

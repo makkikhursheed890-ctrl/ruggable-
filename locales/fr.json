@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "accessibility": {
+    "close": "Fermer",
+    "skip_to_text": "Aller au contenu",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "actions": {
+    "add_to_cart": "Ajouter au panier",
+    "checkout": "Commander",
+    "continue_shopping": "Continuer les achats",
+    "view_cart": "Voir le panier"
+  },
+  "announcement_bar": {
+    "previous": "Annonce précédente",
+    "next": "Annonce suivante",
+    "trade_program": "Programme commercial",
+    "close": "Fermer",
+    "title": "Sélectionnez votre pays",
+    "description": "Veuillez sélectionner votre emplacement ci-dessous afin que nous puissions afficher les prix, informations et délais de livraison corrects pour votre destination.",
+    "change_country": "Changer votre pays de livraison",
+    "language": "Langue",
+    "go": "VALIDER",
+    "countries": {
+      "us": "États-Unis ($USD)",
+      "au": "Australie ($AUD)",
+      "ca": "Canada ($CAD)",
+      "de": "Allemagne & Autriche (€EUR)",
+      "eu": "Europe (€EUR)",
+      "fr": "France (€EUR)",
+      "gb": "Royaume-Uni (£GBP)"
+    },
+    "short": {
+      "us": "USA",
+      "au": "Australie",
+      "ca": "Canada",
+      "de": "Allemagne",
+      "eu": "Europe",
+      "fr": "France",
+      "gb": "UK"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Panier",
+      "empty": "Votre panier est vide.",
+      "checkout": "Commander",
+      "subtotal": "Sous-total"
+    }
+  },
+  "customer": {
+    "login_page": {
+      "sign_in": "Se connecter",
+      "create_account": "Créer un compte",
+      "email": "E-mail",
+      "password": "Mot de passe"
+    }
+  },
+  "general": {
+    "search": {
+      "placeholder": "Rechercher",
+      "no_results": "Aucun résultat trouvé."
+    },
+    "password_page": {
+      "login_form_password_label": "Mot de passe"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Épuisé",
+      "unavailable": "Indisponible",
+      "quantity": "Quantité",
+      "regular_price": "Prix régulier",
+      "sale_price": "Prix promo"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu"
+    },
+    "footer": {
+      "newsletter": "Newsletter",
+      "location": "Emplacement"
+    }
+  },
+  "footer": {
+    "location": "Emplacement",
+    "email_address": "Adresse e-mail",
+    "shop": "Boutique",
+    "information": "Informations",
+    "support": "Support",
+    "company": "Entreprise"
+  },
+  "header": {
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "open_search": "Ouvrir la recherche",
+    "close_search": "Fermer la recherche",
+    "clear_search": "Effacer la recherche",
+    "search": "Rechercher",
+    "account": "Compte",
+    "wishlist": "Liste de souhaits",
+    "cart": "Panier",
+    "trending": "Tendances",
+    "product_suggestions": "Suggestions de produits",
+    "view_all": "Voir tous les résultats",
+    "view_all_for": "Voir tous les résultats pour",
+    "no_products": "Aucun produit trouvé.",
+    "sign_in": "Se connecter / S'inscrire"
+  }
+}

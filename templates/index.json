@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "featured": {
+      "type": "site-header",
+      "disabled": true,
+      "settings": {
+        "menu": "",
+        "trending_menu": "",
+        "search_placeholder": "Shop New Arrivals, Trending, Runners, Round Rugs",
+        "mega_link": ""
+      }
+    }
+  },
+  "order": [
+    "featured"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "0721bfee-8ef7-4f8c-93d5-1de3c4eaebee",
+  "command": "theme dev",
+  "key": "mystore-lznx89vj.myshopify.com:191384322115",
+  "pid": 4900,
+  "status": "running",
+  "startedAt": "2026-12-22T09:00:49Z",
+  "updatedAt": "2026-12-22T09:00:56Z",
+  "directory": "C:/Users/makki/OneDrive/Desktop/projects/shopify-stores/ruggable",
+  "logFile": "C:/Users/makki/OneDrive/Desktop/projects/shopify-stores/ruggable/.shopify/dev/theme-dev-mystore-lznx89vj.myshopify.com-191384322115-bd3f.jsonl",
+  "details": {
+    "store": "mystore-lznx89vj.myshopify.com",
+    "themeId": 191384322115,
+    "themeName": "ruggable",
+    "host": "127.0.0.1",
+    "port": 9292,
+    "urls": {
+      "local": "http://127.0.0.1:9292",
+      "giftCard": "http://127.0.0.1:9292/gift_cards/[store_id]/preview",
+      "themeEditor": "https://mystore-lznx89vj.myshopify.com/admin/themes/191384322115/editor?hr=9292",
+      "preview": "https://mystore-lznx89vj.myshopify.com/?preview_theme_id=191384322115"
+    }
+  }
+}

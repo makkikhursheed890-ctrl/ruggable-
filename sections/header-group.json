@@ -1,0 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "slide_z8JFAN": {
+          "type": "slide",
+          "settings": {
+            "text": "Extended 60-day Returns For The Holidays",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "slide_zkeWw7": {
+          "type": "slide",
+          "settings": {
+            "text": "Buy 2+ Rugs Get 15% Off | Code BUY2GET15",
+            "link_text": "Buy 2+ Rugs Get 15% Off",
+            "link": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "slide_z8JFAN",
+        "slide_zkeWw7"
+      ],
+      "settings": {
+        "bg_color": "#66776a",
+        "text_color": "#ffffff",
+        "hover_color": "#000000"
+      }
+    },
+    "site-header": {
+      "type": "site-header",
+      "settings": {
+        "menu": "ruggable-main-menu",
+        "trending_menu": "ruggable-trending",
+        "search_placeholder": "Shop New Arrivals, Trending, Runners, Round Rugs",
+        "new_image": "shopify://shop_images/Ecomm-Liberty2.0-GlobalNav-US-AL-Final_1.avif",
+        "new_link": "",
+        "holiday_image": "shopify://shop_images/Nav_Image__1.avif",
+        "holiday_link": "",
+        "room_image": "shopify://shop_images/Living_Room__Holiday__Nav_Tile.avif",
+        "room_link": "",
+        "rug_image": "shopify://shop_images/Nav_Image__3.avif",
+        "rug_link": "",
+        "collab_image": "shopify://shop_images/Ecomm-Liberty2.0-GlobalNav-US-AL-Final.avif",
+        "collab_link": "",
+        "decor_image": "shopify://shop_images/Group_1.avif",
+        "decor_link": ""
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "site-header"
+  ]
+}

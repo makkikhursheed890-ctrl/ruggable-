@@ -1,0 +1,9 @@
+# Ignore the Shopify CLI local directory
+.shopify/
+
+# Common local/system files
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env

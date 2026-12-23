@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_shop": {
+          "type": "menu",
+          "settings": {
+            "title": "SHOP",
+            "menu": "footer-shop"
+          }
+        },
+        "menu_information": {
+          "type": "menu",
+          "settings": {
+            "title": "INFORMATION",
+            "menu": "footer-information"
+          }
+        },
+        "menu_support": {
+          "type": "menu",
+          "settings": {
+            "title": "SUPPORT",
+            "menu": "footer-support"
+          }
+        },
+        "menu_company": {
+          "type": "menu",
+          "settings": {
+            "title": "COMPANY",
+            "menu": "footer-company"
+          }
+        }
+      },
+      "block_order": [
+        "menu_shop",
+        "menu_information",
+        "menu_support",
+        "menu_company"
+      ],
+      "settings": {
+        "newsletter_heading": "RECEIVE 10% OFF YOUR FIRST ORDER",
+        "newsletter_text": "Join our list for exclusive updates.",
+        "email_placeholder": "Email Address",
+        "button_label": "SIGN UP",
+        "newsletter_legal": "<p>By signing up, I agree to Ruggable's <a href=\"/policies/privacy-policy\">Privacy Policy</a> and <a href=\"/policies/terms-of-service\">Terms of Service</a> and to receive promotional emails.</p>",
+        "social_heading": "SOCIALIZE",
+        "facebook": "https://www.facebook.com/ruggable",
+        "instagram": "https://www.instagram.com/ruggable",
+        "pinterest": "https://www.pinterest.com/ruggable",
+        "youtube": "https://www.youtube.com/ruggable",
+        "tiktok": "https://www.tiktok.com/@ruggable",
+        "copyright": "© 2026 Ruggable. All rights reserved.",
+        "legal_menu": "footer-legal",
+        "location_label": "LOCATION",
+        "location_text": "USA"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,69 @@
+{"timestamp":"2026-12-22T08:24:27Z","message":"╭─ info ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:24:27Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:27Z","message":"│  The files listed below are only present on the remote theme. What would you like to do?                                           │"}
+{"timestamp":"2026-12-22T08:24:27Z","message":"│    • config/settings_schema.json                                                                                                   │"}
+{"timestamp":"2026-12-22T08:24:27Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:27Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:24:35Z","message":"Performing file synchronization. This may take a while..."}
+{"timestamp":"2026-12-22T08:24:36Z","message":"Performing file synchronization. This may take a while..."}
+{"timestamp":"2026-12-22T08:24:37Z","message":"╭─ success ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│  Preview your theme (t)                                                                                                            │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│    • [1]                                                                                                                           │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│  Next steps                                                                                                                        │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│    • Share your theme preview (p) [2] https://mystore-lznx89vj.myshopify.com/?preview_theme_id=191384191043                        │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│    • Customize your theme at the theme editor (e) [3]                                                                              │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│    • Preview your gift cards (g) [4]                                                                                               │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"[1] http://127.0.0.1:9292"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"[2] https://mystore-lznx89vj.myshopify.com/?preview_theme_id=191384191043"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"[3] https://mystore-lznx89vj.myshopify.com/admin/themes/191384191043/editor?hr=9292"}
+{"timestamp":"2026-12-22T08:24:37Z","message":"[4] http://127.0.0.1:9292/gift_cards/[store_id]/preview"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"• 13:24:41 Request »    GET 404 /"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"╭─ error ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│  Failed to render storefront with status 502 (Bad Gateway).                                                                        │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│  TypeError: Response body object should not be disturbed or locked                                                                 │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at extractBody (node:internal/deps/undici/undici:7134:17)                                                                     │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at new Response (node:internal/deps/undici/undici:13285:41)                                                                   │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at rs (file:///C:/Users/makki/AppData/Roaming/npm/node_modules/@shopify/cli/dist/chunk-JVIOJD2L.js:69:5149)                   │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at ie (file:///C:/Users/makki/AppData/Roaming/npm/node_modules/@shopify/cli/dist/chunk-JVIOJD2L.js:69:4665)                   │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at file:///C:/Users/makki/AppData/Roaming/npm/node_modules/@shopify/cli/dist/chunk-JVIOJD2L.js:70:345                         │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)                                                │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at async Object.handler (file:///C:/Users/makki/AppData/Roaming/npm/node_modules/@shopify/cli/dist/chunk-TZLYGXD2.js:7:6357)  │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│      at async Server.<anonymous>                                                                                                   │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│  (file:///C:/Users/makki/AppData/Roaming/npm/node_modules/@shopify/cli/dist/chunk-TZLYGXD2.js:7:9903)                              │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"╭─ error ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│  Failed to delete file \"templates/gift_card.liquid\" from remote theme.                                                             │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│  Failed to delete templates/gift_card.liquid: -templates/gift_card.liquid could not be deleted                                     │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:24:41Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:24:42Z","message":"• 13:24:42 Request »    GET 404 /favicon.ico"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"╭─ error ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"│  Failed to upload file \"sections/header-group.json\" to remote theme.                                                               │"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"│  Invalid JSON in sections/header-group.json                                                                                        │"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:53Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"╭─ error ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"│  Failed to upload file \"sections/header-group.json\" to remote theme.                                                               │"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"│  Invalid JSON in sections/header-group.json                                                                                        │"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:25:54Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"╭─ error ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"│  Failed to upload file \"sections/header-group.json\" to remote theme.                                                               │"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"│  missing required key 'type'                                                                                                       │"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"│                                                                                                                                    │"}
+{"timestamp":"2026-12-22T08:26:02Z","message":"╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"}
